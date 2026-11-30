@@ -91,5 +91,7 @@ const out = {
   params: summary.params,
   verified: true,
 };
-await writeFile(path.join(ROOT, "deployment.json"), JSON.stringify(out, null, 2) + "\n");
-console.log("Wrote deployment.json");
+// DEPLOYMENT_FILE lets a proof deploy write beside, not over, the recorded one.
+const outName = (process.env.DEPLOYMENT_FILE || "deployment.json").replace(/[^A-Za-z0-9._-]/g, "");
+await writeFile(path.join(ROOT, outName), JSON.stringify(out, null, 2) + "\n");
+console.log("Wrote " + outName);

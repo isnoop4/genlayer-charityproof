@@ -113,6 +113,23 @@ from genlayer import *
 
 
 # ----------------------------------------------------------------------
+# Paying an account
+# ----------------------------------------------------------------------
+# Charities and donors are ordinary accounts. They live on the chain layer,
+# not in GenVM, so GEN reaches them only as an EXTERNAL message, sent
+# through an EVM interface. gl.get_contract_at(addr).emit_transfer() is an
+# internal (contract to contract) message: an account cannot receive it,
+# the message is skipped and the value stays in this contract.
+@gl.evm.contract_interface
+class _Payee:
+    class View:
+        pass
+
+    class Write:
+        pass
+
+
+# ----------------------------------------------------------------------
 # Limits and vocabulary
 # ----------------------------------------------------------------------
 GEN = 10 ** 18
@@ -1022,7 +1039,7 @@ class CharityProof(gl.Contract):
         campaign["total_refunded"] = str(int(campaign["total_refunded"]) + amount)
         self._store(campaign)
         self.total_refunded = u256(int(self.total_refunded) + amount)
-        gl.get_contract_at(gl.message.sender_address).emit_transfer(value=u256(amount))
+        _Payee(gl.message.sender_address).emit_transfer(value=u256(amount))
         return str(amount)
 
     @gl.public.write
@@ -1047,7 +1064,7 @@ class CharityProof(gl.Contract):
         campaign["withdrawn_at"] = now
         self._store(campaign)
         self.total_released = u256(int(self.total_released) + amount)
-        gl.get_contract_at(gl.message.sender_address).emit_transfer(value=u256(amount))
+        _Payee(gl.message.sender_address).emit_transfer(value=u256(amount))
         return str(amount)
 
     # ------------------------------------------------------------------

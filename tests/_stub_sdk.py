@@ -129,6 +129,15 @@ class World:
         self.validators.append((result, validator))
         return result
 
+    def evm_contract_interface(self, declaration):
+        """gl.evm.contract_interface: the proxy for an account or EVM
+        contract on the chain layer. Only emit_transfer() is modelled."""
+        world = self
+
+        def factory(address):
+            return world.get_contract_at(address)
+        return factory
+
     def get_contract_at(self, address):
         world = self
         target = Address(address).as_hex
@@ -207,6 +216,7 @@ def load(world=None):
             exec_prompt=world.exec_prompt,
             web=types.SimpleNamespace(render=world.render)),
         get_contract_at=world.get_contract_at,
+        evm=types.SimpleNamespace(contract_interface=world.evm_contract_interface),
     )
     stub = types.ModuleType("genlayer")
     stub.gl = gl

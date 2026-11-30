@@ -60,10 +60,12 @@ class Env:
         self.contract = None
 
     def _hook(self, vm, request):
-        message = request.get("PostMessage")
+        # Payouts go to accounts, so they are external messages (EthSend).
+        assert "PostMessage" not in request, "an account cannot receive an internal message"
+        message = request.get("EthSend")
         if message is None:
             return None
-        assert message["calldata"] == {}, "a plain transfer carries no call"
+        assert bytes(message["calldata"]) == b"", "a plain transfer carries no call"
         self.sent.append((hx(message["address"]), int(message["value"])))
         return {"ok": None}
 

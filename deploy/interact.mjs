@@ -24,6 +24,16 @@
 //   TARGET_GEN      default 3     campaign target in whole GEN
 //   CAMPAIGN_ID     optional: only print this campaign in READ_ONLY mode
 //   RPC_URL         default https://studio.genlayer.com/api
+//   RESULTS_FILE    default live-results.json (a file name in the repo root)
+//   PAYOUT_FEES     "auto" (default): use the simulated fee preset when it funds an
+//                   external message to the payee, otherwise add one by hand;
+//                   "explicit": always add the hand-set external allocation
+//
+// Payouts. withdraw() and claim_refund() make the contract send GEN to an
+// account. That is an EXTERNAL message, and it is delivered only when the
+// transaction's fees carry an External allocation for the payee. Contract
+// state alone proves nothing, so each payout step reads the payee's and the
+// contract's balance before and after and fails unless the GEN arrived.
 //
 // Every write is sent once. The script stops at the first transaction that
 // does not execute cleanly, and it never re-sends a transaction.
@@ -34,7 +44,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.join(ROOT, "live-results.json");
+// RESULTS_FILE lets a proof run write beside, not over, the recorded results.
+const OUT = path.join(ROOT, (process.env.RESULTS_FILE || "live-results.json").replace(/[^A-Za-z0-9._-]/g, ""));
 const RPC_URL = process.env.RPC_URL || "https://studio.genlayer.com/api";
 const CONTRACT = (process.env.CONTRACT || "").trim();
 const PRIVATE_KEY = (process.env.PRIVATE_KEY || "").trim();
@@ -48,6 +59,8 @@ const FUNDING_SECS = int("FUNDING_SECS", 180);
 const REPORT_SECS = int("REPORT_SECS", 1800);
 const JUDGING_SECS = int("JUDGING_SECS", 1800);
 const TARGET_GEN = int("TARGET_GEN", 3);
+const PAYOUT_FEES = (process.env.PAYOUT_FEES || "auto").trim();
+const EXTERNAL_GAS_LIMIT = BigInt(int("EXTERNAL_GAS_LIMIT", 500000));   // studionet's default external gas limit
 
 const TITLE = "Sumur Bersih Desa Sukamaju";
 const MILESTONE = "Build 10 clean-water wells in Desa Sukamaju and publish the purchase receipts for each well.";
@@ -67,7 +80,7 @@ if (!READ_ONLY) {
   if (FUNDING_SECS < 120) { console.error("FUNDING_SECS below 120 leaves no time for the donations to finalize"); process.exit(2); }
 }
 
-const { createAccount, createClient, generatePrivateKey } = await import("genlayer-js");
+const { createAccount, createClient, generatePrivateKey, MessageType, encodeExternalMessageFeeParams, deriveExternalMessageCallKey } = await import("genlayer-js");
 const { studionet } = await import("genlayer-js/chains");
 const { TransactionStatus, CalldataAddress } = await import("genlayer-js/types");
 
@@ -151,20 +164,81 @@ for (const actor of [charity, ...donors]) {
 
 // Send one write, wait for it, and stop the whole run unless it executed
 // cleanly. A transaction is never sent twice.
-async function send(actor, label, functionName, args, value = 0n) {
+const big = (v) => JSON.parse(JSON.stringify(v, (_, x) => (typeof x === "bigint" ? x.toString() : x)));
+async function balanceOf(address) {
+  const r = await fetch(RPC_URL, { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getBalance", params: [address, "latest"] }) });
+  const j = await r.json();
+  if (j.error) throw new Error("eth_getBalance failed: " + j.error.message);
+  return BigInt(j.result);
+}
+const sameAddress = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+const isExternal = (a) => Number(a.messageType) === Number(MessageType.External);
+const describeAllocations = (list) => (list || []).map((a) => ({
+  messageType: isExternal(a) ? "External" : "Internal", recipient: a.recipient, budget: String(a.budget ?? 0),
+  callKey: a.callKey, onAcceptance: a.onAcceptance, feeParamsBytes: a.feeParams ? (String(a.feeParams).length - 2) / 2 : 0 }));
+
+// Fees for a write that makes the contract pay `payee`. Returns the fees
+// and a plain description of their shape for the record.
+async function payoutFees(client, est, payee) {
+  const simulated = est.messageAllocations || [];
+  const funded = simulated.some((a) => isExternal(a) && sameAddress(a.recipient, payee) && BigInt(a.budget ?? 0) > 0n);
+  if (funded && PAYOUT_FEES !== "explicit") {
+    return { form: "simulated preset", fees: { distribution: est.distribution, messageAllocations: simulated, feeValue: est.feeValue } };
+  }
+  // By hand: one External allocation for the payee at the root of the fee
+  // tree. A plain transfer carries no calldata, so its call key is the
+  // unnamed (all-zero) key. The budget covers the external gas limit at the
+  // capped receipt gas price; what is not used is refunded.
+  const gasLimit = EXTERNAL_GAS_LIMIT;
+  const maxGasPrice = BigInt(est.distribution.receiptFeeMaxGasPrice);
+  const allocation = {
+    messageType: MessageType.External,
+    recipient: payee,
+    callKey: deriveExternalMessageCallKey(),
+    budget: gasLimit * maxGasPrice,
+    feeParams: encodeExternalMessageFeeParams({ gasLimit, maxGasPrice }),
+  };
+  const withMessage = await client.estimateTransactionFees({
+    executionBudgetPerRound: est.distribution.executionBudgetPerRound,
+    messageAllocations: [allocation],
+  });
+  return { form: "hand-set external allocation",
+    fees: { distribution: withMessage.distribution, messageAllocations: [allocation], feeValue: withMessage.feeValue } };
+}
+
+async function send(actor, label, functionName, args, value = 0n, payout = null) {
   const { client } = actor;
   let est;
+  let simulatedOk = true;
   try {
     est = await client.estimateTransactionFeesForWrite({ address: CONTRACT, functionName, args, value });
   } catch (e) {
+    simulatedOk = false;
     console.log(`  (fee simulation unavailable for ${label}: ${String(e.message).slice(0, 100)}; using the default estimate)`);
     est = await client.estimateTransactionFees();
   }
-  const fees = { distribution: est.distribution, feeValue: est.feeValue };
+  let fees = { distribution: est.distribution, feeValue: est.feeValue };
   if (est.messageAllocations) fees.messageAllocations = est.messageAllocations;
+  let proof = null;
+  if (payout) {
+    const chosen = await payoutFees(client, est, payout.payee);
+    fees = chosen.fees;
+    proof = {
+      payee: payout.payee, amount: payout.amount.toString(), feesForm: chosen.form, feeSimulationWorked: simulatedOk,
+      simulatedAllocations: describeAllocations(est.messageAllocations),
+      sent: { feeValue: String(fees.feeValue), totalMessageFees: String(fees.distribution.totalMessageFees),
+        executionBudgetPerRound: String(fees.distribution.executionBudgetPerRound), allocations: describeAllocations(fees.messageAllocations) },
+      before: { payee: (await balanceOf(payout.payee)).toString(), contract: (await balanceOf(CONTRACT)).toString() },
+    };
+    console.log(`    payout fees: ${chosen.form}; simulated allocations ${JSON.stringify(proof.simulatedAllocations)}`);
+    console.log(`    sent allocations ${JSON.stringify(proof.sent.allocations)} totalMessageFees ${proof.sent.totalMessageFees} feeValue ${proof.sent.feeValue}`);
+    console.log(`    before: payee ${gen(proof.before.payee)}, contract ${gen(proof.before.contract)}`);
+  }
   const hash = await client.writeContract({ address: CONTRACT, functionName, args, value, fees });
   console.log(`  ${label}: ${hash}`);
   const step = { label, functionName, from: actor.address, value: value.toString(), tx: hash };
+  if (proof) step.payout = proof;
   run.steps.push(step);
   await save();
   try {
@@ -180,7 +254,44 @@ async function send(actor, label, functionName, args, value = 0n) {
   console.log(`    status ${step.status}, result ${step.result}, execution ${step.execution}`);
   await save();
   if (step.execution !== "FINISHED_WITH_RETURN") throw new Error(`${label} did not execute cleanly (${step.execution}); stopping`);
+  if (proof) await provePayout(step, proof, t, sameAddress(actor.address, proof.payee));
   return step;
+}
+
+// A payout is proven by balances, never by contract state: the payee's
+// balance must rise by the amount (less the fee the payee paid for this
+// very transaction, when the payee sent it) and the contract's must fall.
+async function provePayout(step, proof, t, payeeIsSender) {
+  const acc = t?.data?.fee_accounting || {};
+  const netFee = payeeIsSender ? BigInt(acc.paid_fee_value ?? 0) - BigInt(acc.total_refunded ?? 0) : 0n;
+  proof.tx = big({
+    messages: t?.messages, triggeredTransactions: t?.triggered_transactions,
+    messageValueEffects: acc.message_value_effects, externalMessageEvents: acc.external_message_events,
+    externalMessageFeePayouts: acc.external_message_fee_payouts, messageFeeConsumed: acc.message_fee_consumed,
+    messageFeeBudget: acc.message_fee_budget, paidFeeValue: acc.paid_fee_value, totalRefunded: acc.total_refunded,
+    maxMessagesPerTx: acc.policy_snapshot?.max_messages_per_tx,
+  });
+  proof.netFeePaidByPayee = netFee.toString();
+  const amount = BigInt(proof.amount);
+  let payee, contract, arrived;
+  for (let i = 0; i < 10; i++) {            // the external message lands at finalization; allow it a moment
+    payee = await balanceOf(proof.payee);
+    contract = await balanceOf(CONTRACT);
+    arrived = payee - BigInt(proof.before.payee) + netFee;
+    if (arrived >= amount) break;
+    await sleep(10000);
+  }
+  proof.after = { payee: payee.toString(), contract: contract.toString() };
+  proof.payeeGained = arrived.toString();
+  proof.contractLost = (BigInt(proof.before.contract) - contract).toString();
+  const effects = Object.values(proof.tx.messageValueEffects || {});
+  proof.skipped = effects.length ? effects.some((e) => e.skipped) : null;
+  proof.arrived = arrived === amount && BigInt(proof.contractLost) === amount;
+  console.log(`    after:  payee ${gen(payee)}, contract ${gen(contract)}`);
+  console.log(`    payee gained ${gen(arrived < 0n ? 0n : arrived)} (fee paid by payee ${netFee} wei), contract lost ${gen(proof.contractLost)}, message skipped: ${proof.skipped}`);
+  console.log(`    PAYOUT ${proof.arrived ? "ARRIVED" : "DID NOT ARRIVE"}`);
+  await save();
+  if (!proof.arrived) throw new Error(`${step.label}: the contract recorded the payout but the GEN did not arrive; stopping`);
 }
 
 async function waitForPhase(id, wanted, maxSeconds) {
@@ -251,14 +362,14 @@ if (judgement.verdict === "INCONCLUSIVE" && RESUBMIT_URL) {
 const phase = await read("get_phase", [id]);
 console.log(`\n[settle] phase ${phase}`);
 if (phase === "RELEASED") {
-  const step = await send(charity, "withdraw", "withdraw", [id]);
+  const step = await send(charity, "withdraw", "withdraw", [id], 0n, { payee: charity.address, amount: expected });
   const after = await readJson("get_campaign", [id]);
   if (!after.withdrawn || BigInt(after.withdrawn_amount) !== expected) throw new Error("withdrawal read-back does not match");
   step.withdrawn = after.withdrawn_amount;
   console.log(`    charity withdrew ${gen(after.withdrawn_amount)}`);
 } else if (phase === "REFUNDING") {
   for (let i = 0; i < donors.length; i++) {
-    const step = await send(donors[i], `claim_refund (${donors[i].label})`, "claim_refund", [id]);
+    const step = await send(donors[i], `claim_refund (${donors[i].label})`, "claim_refund", [id], 0n, { payee: donors[i].address, amount: DONATIONS[i] });
     const mine = await readJson("get_donation", [id, asAddress(donors[i].address)]);
     if (BigInt(mine.refunded) !== DONATIONS[i]) throw new Error("refund read-back does not match");
     step.donation = mine;
