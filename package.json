@@ -1,0 +1,17 @@
+{
+  "name": "genlayer-charityproof",
+  "version": "1.0.0",
+  "description": "CharityProof - milestone-gated donations judged by validators from a public report, on GenLayer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "node deploy/deploy.mjs",
+    "interact": "node deploy/interact.mjs",
+    "test:logic": "python3 tests/test_logic.py",
+    "test": "python -m pytest tests/ -v",
+    "lint": "genvm-lint check contracts/charityproof.py"
+  },
+  "dependencies": {
+    "genlayer-js": "^2.2.0"
+  }
+}

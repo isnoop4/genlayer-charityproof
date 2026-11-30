@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CharityProof - milestone-gated donations on GenLayer</title>
+<style>
+  :root {
+    --paper: #f5efdc;
+    --card: #fbf7ea;
+    --ink: #1c2b45;
+    --muted: #5d6677;
+    --line: #1c2b45;
+    --soft-line: #cfc5a5;
+    --ok: #2f6b3f;
+    --bad: #8c2f2f;
+    --wait: #8a6a1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 "Helvetica Neue", Arial, sans-serif;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; }
+  h1 { font-size: 2.1rem; letter-spacing: 0.01em; }
+  h2 { font-size: 1.35rem; margin-bottom: 0.6rem; }
+  h3 { font-size: 1.1rem; }
+  header, main, footer { max-width: 980px; margin: 0 auto; padding: 0 1.1rem; }
+  header { padding-top: 2.2rem; padding-bottom: 1.2rem; border-bottom: 3px double var(--line); }
+  header p { margin: 0.5rem 0 0; color: var(--muted); max-width: 46rem; }
+  main { padding-top: 1.4rem; padding-bottom: 2.5rem; }
+  section { margin-bottom: 1.8rem; }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.9rem;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: baseline; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem; }
+  .stat { border: 1.5px solid var(--line); border-radius: 4px; padding: 0.7rem 0.8rem; background: var(--card); }
+  .stat .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .stat .value { font-family: Georgia, serif; font-size: 1.3rem; overflow-wrap: anywhere; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.86rem; }
+  .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.84rem; overflow-wrap: anywhere; }
+  .badge {
+    display: inline-block; padding: 0.08rem 0.55rem; border: 1.5px solid currentColor; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; white-space: nowrap;
+  }
+  .badge.ok { color: var(--ok); }
+  .badge.bad { color: var(--bad); }
+  .badge.wait { color: var(--wait); }
+  .badge.plain { color: var(--ink); }
+  button {
+    background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); border-radius: 4px;
+    padding: 0.45rem 0.95rem; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button:hover, button:focus-visible { background: #2a3d5f; outline: none; }
+  button[disabled] { opacity: 0.5; cursor: default; }
+  button.ghost { background: transparent; color: var(--ink); }
+  button.ghost:hover, button.ghost:focus-visible { background: #e9e1c6; }
+  a { color: var(--ink); }
+  .notice { border: 1.5px dashed var(--line); border-radius: 4px; padding: 1rem 1.1rem; background: var(--card); }
+  .error { border-color: var(--bad); color: var(--bad); }
+  .milestone { font-family: Georgia, serif; font-style: italic; margin: 0.5rem 0 0.7rem; }
+  .bar { height: 10px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); overflow: hidden; margin: 0.3rem 0 0.2rem; }
+  .bar > div { height: 100%; background: var(--ink); width: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; }
+  th, td { text-align: left; padding: 0.3rem 0.5rem 0.3rem 0; border-bottom: 1px solid var(--soft-line); vertical-align: top; }
+  th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  .scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 0.5rem 0; }
+  .score { border: 1px solid var(--soft-line); border-radius: 4px; padding: 0.4rem 0.55rem; }
+  .score .n { font-family: Georgia, serif; font-size: 1.25rem; }
+  .subhead { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0.9rem 0 0.2rem; font-weight: 600; }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.timeline { list-style: none; margin: 0; padding: 0 0 0 1.1rem; border-left: 2px solid var(--line); }
+  ul.timeline li { position: relative; padding: 0 0 0.9rem 0.9rem; }
+  ul.timeline li::before {
+    content: ""; position: absolute; left: -1.52rem; top: 0.38rem; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--paper); border: 2px solid var(--line);
+  }
+  ul.timeline .when { font-size: 0.8rem; color: var(--muted); }
+  details { margin-top: 0.6rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  footer { padding-top: 1rem; padding-bottom: 2rem; border-top: 1.5px solid var(--line); color: var(--muted); font-size: 0.86rem; }
+  @media (max-width: 560px) { h1 { font-size: 1.6rem; } .scores { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>CharityProof</h1>
+  <p>Milestone-gated donations on GenLayer. Donors lock GEN for a campaign; the charity posts a public report;
+     validators fetch it and fill in a rubric; the contract derives the verdict. Funds go to the charity only on
+     MILESTONE_MET, otherwise each donor can take back exactly what they gave.</p>
+</header>
+
+<main>
+  <section id="status-section" aria-live="polite">
+    <div id="status" class="notice">Loading...</div>
+  </section>
+
+  <section id="overview-section" hidden>
+    <div class="row" style="justify-content: space-between; margin-bottom: 0.6rem;">
+      <h2>Overview</h2>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+    <div id="stats" class="stats"></div>
+    <p id="contract-line" class="small muted mono"></p>
+  </section>
+
+  <section id="campaigns-section" hidden>
+    <h2>Campaigns</h2>
+    <div id="campaigns"></div>
+    <div class="row">
+      <button id="more" type="button" class="ghost" hidden>Show older campaigns</button>
+    </div>
+  </section>
+
+  <section id="activity-section" hidden>
+    <h2>On-chain activity</h2>
+    <p class="small muted">Built from the timestamps stored in the campaign records shown above: openings, reports,
+       judgements and withdrawals. Individual donations and refunds carry no timestamp in contract state, so they
+       appear as totals on each campaign.</p>
+    <ul id="timeline" class="timeline"></ul>
+  </section>
+
+  <section>
+    <h2>How a verdict is reached</h2>
+    <div class="card">
+      <ul class="plain small">
+        <li><strong>I1</strong> the page cannot be fetched or read: INCONCLUSIVE</li>
+        <li><strong>N1 / N2</strong> relevance or quantity below the fail score: NOT_MET</li>
+        <li><strong>M1</strong> relevance, specificity and quantity all at or above the met score, and no manipulation attempt: MILESTONE_MET</li>
+        <li><strong>I2 / I3</strong> anything else, including a report that carries text aimed at the reviewer: INCONCLUSIVE</li>
+        <li><strong>F1 / F2</strong> manipulation flagged by the reviewer model / found by the contract's own phrase scan: recorded, and it can never be MILESTONE_MET</li>
+      </ul>
+      <p class="small muted" style="margin-bottom:0">One INCONCLUSIVE verdict allows exactly one resubmitted report. This page only reads;
+         it cannot donate, post or judge.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Read-only view. All text that comes from the chain is shown as plain text. Report links open the charity's own page,
+  which this site does not control.
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
