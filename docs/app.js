@@ -10,7 +10,7 @@
 //   - it only reads: no wallet, no key, no transaction
 
 // Set this to the deployed contract (0x + 40 hex). Empty = not deployed yet.
-const CONTRACT_ADDRESS = "";
+const CONTRACT_ADDRESS = "0xfDE4F96999250940C3f375F865537933AF5DA46A";
 const RPC_URL = "https://studio.genlayer.com/api";
 const EXPLORER = "https://explorer-studio.genlayer.com";
 // Pinned exactly; do not use an unversioned or "latest" URL.
