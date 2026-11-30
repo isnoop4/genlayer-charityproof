@@ -1,0 +1,24 @@
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "deployer": "0xfD7d408f5Cc0A4d507bDc41c48B4A00A8C9Fc399",
+  "deployTx": "0x61b12592526169a1194df6bf977fafe5c936cfc32c100326431c11dafea4401e",
+  "deployFinalized": true,
+  "deployStatus": "FINALIZED",
+  "deployResult": "MAJORITY_AGREE",
+  "deployExecution": "FINISHED_WITH_RETURN",
+  "contractAddress": "0xfDE4F96999250940C3f375F865537933AF5DA46A",
+  "explorer": "https://explorer-studio.genlayer.com/address/0xfDE4F96999250940C3f375F865537933AF5DA46A",
+  "constructorArgs": {
+    "met_score": 70,
+    "fail_score": 40,
+    "score_band": 20
+  },
+  "params": {
+    "fail_score": 40,
+    "met_score": 70,
+    "score_band": 20
+  },
+  "verified": true
+}

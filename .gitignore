@@ -26,6 +26,3 @@ node_modules/
 # node_modules here is a symlink to an existing install
 node_modules
 
-# Written by the deploy scripts on a live run; review before committing
-deployment.json
-live-results.json
