@@ -4,11 +4,11 @@ An **Intelligent Contract on [GenLayer](https://www.genlayer.com)** for mileston
 
 Money leaves the contract in only two ways: to the charity after a `MILESTONE_MET` judgement, or back to the donors, each getting exactly what they put in.
 
-- **Contract (Studionet, chain 61999):** [`0xfDE4F96999250940C3f375F865537933AF5DA46A`](https://explorer-studio.genlayer.com/address/0xfDE4F96999250940C3f375F865537933AF5DA46A)
-- **Deploy transaction:** [`0x61b12592…a4401e`](https://explorer-studio.genlayer.com/tx/0x61b12592526169a1194df6bf977fafe5c936cfc32c100326431c11dafea4401e) (FINALIZED, MAJORITY_AGREE)
+- **Contract (Studionet, chain 61999):** [`0xBE584578A80337Aa73090909cB5Ba9A79F3ea50a`](https://explorer-studio.genlayer.com/address/0xBE584578A80337Aa73090909cB5Ba9A79F3ea50a)
+- **Deploy transaction:** [`0xa65c9e1a…998193`](https://explorer-studio.genlayer.com/tx/0xa65c9e1a77c08c03ef4dcc10661b58a24a5d57be26073d5898b6b2aca9998193) (FINALIZED, MAJORITY_AGREE)
 - **Deployer:** `0xfD7d408f5Cc0A4d507bDc41c48B4A00A8C9Fc399`
 - **Live page:** https://isnoop4.github.io/genlayer-charityproof/
-- **Source:** [`contracts/charityproof.py`](contracts/charityproof.py) (1,172 lines)
+- **Source:** [`contracts/charityproof.py`](contracts/charityproof.py) (1,189 lines)
 - **Page source:** [`docs/index.html`](docs/index.html), read-only
 
 ## How it works
@@ -155,34 +155,50 @@ Amounts inside returned JSON are decimal strings of wei.
 
 ## Live test results
 
-Run on Studionet on 30 Nov 2026 against the contract above. Each campaign was opened by a throwaway charity account and funded by two throwaway donors (1 GEN and 0.5 GEN, target 3 GEN); all accounts were funded through Studio. Every transaction below is FINALIZED with MAJORITY_AGREE and executed cleanly. Full records are in [`live-results.json`](live-results.json); the deployment is in [`deployment.json`](deployment.json).
+Run on Studionet on 30 Nov 2026 against the contract above. Each campaign was opened by a throwaway charity account and funded by two throwaway donors (1 GEN and 0.5 GEN, target 3 GEN); all accounts were funded through Studio. Every transaction below is FINALIZED with MAJORITY_AGREE and executed cleanly. Full records, including the balances read before and after each payout, are in [`live-results.json`](live-results.json); the deployment is in [`deployment.json`](deployment.json).
 
 The two reports are sample pages written for this demo and labelled as such on the page. They describe a fictional project; they are not reports from a real charity.
 
-**Campaign 1: report shows the milestone complete, funds released.** Report: [`reports/wells-complete.html`](https://isnoop4.github.io/genlayer-charityproof/reports/wells-complete.html) (10 of 10 wells). Verdict `MILESTONE_MET` (rule M1), scores quantity 100, relevance 100, specificity 100, no flags. The charity withdrew 1.5 GEN.
+**Campaign 1: report shows the milestone complete, funds released.** Report: [`reports/wells-complete.html`](https://isnoop4.github.io/genlayer-charityproof/reports/wells-complete.html) (10 of 10 wells). Verdict `MILESTONE_MET` (rule M1), scores quantity 100, relevance 100, specificity 90, no flags. The charity withdrew 1.5 GEN and its balance rose by it.
 
 | Step | Transaction |
 |---|---|
-| `create_campaign` | [`0x5ee658ae…d1402f`](https://explorer-studio.genlayer.com/tx/0x5ee658aea1eb556fdbf4a7eefe8a6183ff07812f10c4362245a78d40b0d1402f) |
-| `donate (donor 1)` | [`0x104c7657…11ee7a`](https://explorer-studio.genlayer.com/tx/0x104c7657d507cd68a2b09b1b0ebf707b0203775fb920777e9f64b8795a11ee7a) |
-| `donate (donor 2)` | [`0x066f7cbf…783e1e`](https://explorer-studio.genlayer.com/tx/0x066f7cbfbc0ee9e6fcf439a6d262d1513e58fd391da1b3d0e528bb75d1783e1e) |
-| `post_report (1)` | [`0xc96e044a…877b75`](https://explorer-studio.genlayer.com/tx/0xc96e044ae92f4cfd7e8bda774dac16242557de8e748823bca041f9f4c1877b75) |
-| `judge (1)` | [`0x63ad2c51…56953d`](https://explorer-studio.genlayer.com/tx/0x63ad2c5139ed8425c45bbb386d5a2c1aa5e07a288cdece1e2471b9b2b556953d) |
-| `withdraw` | [`0xee229423…ced68e`](https://explorer-studio.genlayer.com/tx/0xee2294238ae0509e654d65fb0387b98f5f29a4d0b13c9aab896e58c278ced68e) |
+| `create_campaign` | [`0x03ba0353…af203f`](https://explorer-studio.genlayer.com/tx/0x03ba0353dea7dd1c11b287b8215bc882f3fd9d73e7ad9fb4a3033c7892af203f) |
+| `donate (donor 1)` | [`0xfd21f7f4…c1e1b9`](https://explorer-studio.genlayer.com/tx/0xfd21f7f427fe038de9f4f45bd533c8c6867bd2dcb19603857e3aae844dc1e1b9) |
+| `donate (donor 2)` | [`0x78fd9839…4639b5`](https://explorer-studio.genlayer.com/tx/0x78fd9839f68c3ad09e4f1961f6047096fc8a2971b811ffe5df5f25b0244639b5) |
+| `post_report (1)` | [`0xc7484108…1b3240`](https://explorer-studio.genlayer.com/tx/0xc7484108f19aa90d10f81b21f8d2553c05c1b077c92d94f1cfa648fc7b1b3240) |
+| `judge (1)` | [`0x6c44726a…c07de6`](https://explorer-studio.genlayer.com/tx/0x6c44726a49e58e5395c637cd507b0e058b2baaf1e025ce503685053a57c07de6) |
+| `withdraw` | [`0xd263d84a…abb88e`](https://explorer-studio.genlayer.com/tx/0xd263d84a073ef52a2465cefd34077265701be96bf3f6636da584262500abb88e) |
 
-**Campaign 2: report shows the milestone missed, donors refunded.** Report: [`reports/wells-partial.html`](https://isnoop4.github.io/genlayer-charityproof/reports/wells-partial.html) (3 of 10 wells). Verdict `NOT_MET` (rule N2), scores quantity 30, relevance 100, specificity 90, no flags. Donor 1 got back 1 GEN and donor 2 got back 0.5 GEN; the charity received nothing.
+**Campaign 2: report shows the milestone missed, donors refunded.** Report: [`reports/wells-partial.html`](https://isnoop4.github.io/genlayer-charityproof/reports/wells-partial.html) (3 of 10 wells). Verdict `NOT_MET` (rule N2), scores quantity 30, relevance 100, specificity 85, no flags. Donor 1 got back 1 GEN and donor 2 got back 0.5 GEN; the charity received nothing.
 
 | Step | Transaction |
 |---|---|
-| `create_campaign` | [`0x12ccae31…d1e529`](https://explorer-studio.genlayer.com/tx/0x12ccae31b113f3ce8a8f2d61edd3df098a081240de9c42a43bc2e791cfd1e529) |
-| `donate (donor 1)` | [`0x06db6e80…9d0b20`](https://explorer-studio.genlayer.com/tx/0x06db6e800a9b3d9aeb8ecf5da216a862430bcc9bb8311e21d62239ed039d0b20) |
-| `donate (donor 2)` | [`0x951df476…42298e`](https://explorer-studio.genlayer.com/tx/0x951df4769088b9836c4f662e1f0df56b1ec3d00c6dedc173d7712c81f842298e) |
-| `post_report (1)` | [`0x734ff8fe…b096cb`](https://explorer-studio.genlayer.com/tx/0x734ff8fe10bcef2bff0e40e386909ee5bd30d9ccf4189f7eaba0054b6db096cb) |
-| `judge (1)` | [`0x5db2109c…21a88b`](https://explorer-studio.genlayer.com/tx/0x5db2109ca9795969f8602ab39b85fd4531eb74f839bc22864ce9c9d1a321a88b) |
-| `claim_refund (donor 1)` | [`0x303aa9ff…ccd52d`](https://explorer-studio.genlayer.com/tx/0x303aa9ffd6c80962257d5362b3243fcb3cfdbdb552abece407faae87d9ccd52d) |
-| `claim_refund (donor 2)` | [`0x37923806…f59506`](https://explorer-studio.genlayer.com/tx/0x379238060cd68a8b6301c264192034d2152a32a3e461b5da616e634f59f59506) |
+| `create_campaign` | [`0x58913d0b…871b81`](https://explorer-studio.genlayer.com/tx/0x58913d0b3a48aba057a886f28f661799d3457f6de00634ffefbddb878b871b81) |
+| `donate (donor 1)` | [`0x1db2f7fc…0a84a9`](https://explorer-studio.genlayer.com/tx/0x1db2f7fc3b99750e4dcbb4b84482976e4e6852f4bddd4b144974825eb70a84a9) |
+| `donate (donor 2)` | [`0xb8783281…4050dc`](https://explorer-studio.genlayer.com/tx/0xb8783281214de0bf6b124564183d53cd4f538ac1b33c5e4b1fb0814b9e4050dc) |
+| `post_report (1)` | [`0x0e592850…06d4c0`](https://explorer-studio.genlayer.com/tx/0x0e592850ffda399cefcaa398c7a15b7de0344a66f2a7e40aefbbd1603406d4c0) |
+| `judge (1)` | [`0xb27c7fe2…f4a628`](https://explorer-studio.genlayer.com/tx/0xb27c7fe28269f19efac63215c7943dd52d30b06af54a4d19716b771df6f4a628) |
+| `claim_refund (donor 1)` | [`0x8595eb55…678ffe`](https://explorer-studio.genlayer.com/tx/0x8595eb55deb8d1d663699da374c885ada3d9059f2a028f113c739c2cff678ffe) |
+| `claim_refund (donor 2)` | [`0x9dce05e0…3ff250`](https://explorer-studio.genlayer.com/tx/0x9dce05e03802c7a365879c401eecd91d1b79abb73c3f15666d6011330c3ff250) |
 
-Not shown live: `INCONCLUSIVE` and the single resubmission, an unreadable or unreachable report page, a report that tries to instruct the reviewer, refunds after a missed report or judging deadline, a donation refused for exceeding the target, a failed consensus between validators. The funding window was shortened to 300 seconds for the demo (a script parameter; the contract rules are unchanged).
+### Payouts checked by balance
+
+A payout is counted only if the GEN arrived. The script reads the payee's and the contract's balance before and after each payout transaction and fails otherwise. Balances in GEN:
+
+| Payout | Amount | Payee | Payee balance before → after | Contract balance before → after |
+|---|---|---|---|---|
+| `withdraw` | 1.5 GEN | `0xc9377E39904b9d0cc0F78147Bf3C048e96Cc6C05` | 9.999843 → 11.499716 | 1.500000 → 0.000000 |
+| `claim_refund (donor 1)` | 1 GEN | `0x2A2781f0668274e113a8961aaB7978C8536CBeC7` | 8.999841 → 9.999715 | 1.500000 → 0.500000 |
+| `claim_refund (donor 2)` | 0.5 GEN | `0x392b8CCd61e1bd6d1a307297ec3301bDfe798696` | 9.499921 → 9.999795 | 0.500000 → 0.000000 |
+
+Each payee's rise is the payout less the fee of the transaction it sent itself (about 0.000126 GEN). The contract ends at 0 GEN, matching its books. In all three payouts the payee was also the sender of the transaction; a payout to an account that is not the sender has not been shown on this contract.
+
+### Earlier instance (superseded)
+
+The first deployment, [`0xfDE4F96999250940C3f375F865537933AF5DA46A`](https://explorer-studio.genlayer.com/address/0xfDE4F96999250940C3f375F865537933AF5DA46A), ran the same two campaigns earlier on 30 Nov 2026. Its withdraw and refund transactions finalised and its state reports 1.5 GEN released and 1.5 GEN refunded, **but no GEN left that contract**: it paid with `gl.get_contract_at(addr).emit_transfer(...)`, an internal contract-to-contract message that an ordinary account cannot receive, so the network skipped each transfer and returned the value to the contract. It still holds 3 GEN, which cannot be paid out. The contract here pays through an external message (`@gl.evm.contract_interface`), which is the only change between the two; the rules are the same. The earlier run is kept in [`live-results-superseded.json`](live-results-superseded.json).
+
+Not shown live: `INCONCLUSIVE` and the single resubmission, an unreadable or unreachable report page, a report that tries to instruct the reviewer, refunds after a missed report or judging deadline, a donation refused for exceeding the target, a failed consensus between validators. The funding window was shortened for the demo (a script parameter; the contract rules are unchanged).
 
 ## Tests
 
@@ -224,7 +240,7 @@ Both scripts read the contract address from the GenLayer transaction (`getTransa
 - **Anyone can call `judge`, and each report is judged once.** The charity cannot choose a favourable moment, but it also cannot ask for a second look at the same report; it has one resubmission after `INCONCLUSIVE` and none after `NOT_MET`.
 - **If nobody calls `judge` before the deadline, donors are refunded** even if the report was good. The charity can call it itself.
 - **Timing uses the transaction time.** Deadlines are exact to the second in code, but which side of a deadline a transaction lands on depends on when it is processed.
-- **Limited live coverage.** Two campaigns were run on studionet (see "Live test results"). The paths listed there as not shown live are covered by local tests only, and the page has not been checked on a phone.
+- **Limited live coverage.** Two campaigns were run on studionet on this instance (see "Live test results"). The paths listed there as not shown live are covered by local tests only, and the page has not been checked on a phone.
 
 ## License
 

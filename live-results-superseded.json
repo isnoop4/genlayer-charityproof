@@ -1,0 +1,267 @@
+{
+  "contract": "0xfDE4F96999250940C3f375F865537933AF5DA46A",
+  "rpc": "https://studio.genlayer.com/api",
+  "runs": [
+    {
+      "startedAt": "2026-11-30T07:39:22.680Z",
+      "steps": [
+        {
+          "label": "create_campaign",
+          "functionName": "create_campaign",
+          "from": "0xacE9120605c6764C321A4b3C007E4E4822AfE3AD",
+          "value": "0",
+          "tx": "0x5ee658aea1eb556fdbf4a7eefe8a6183ff07812f10c4362245a78d40b0d1402f",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "donate (donor 1)",
+          "functionName": "donate",
+          "from": "0x7eEc4B7d906A89Cc4AF558752B1B9071cB3E07a8",
+          "value": "1000000000000000000",
+          "tx": "0x104c7657d507cd68a2b09b1b0ebf707b0203775fb920777e9f64b8795a11ee7a",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x7eec4b7d906a89cc4af558752b1b9071cb3e07a8",
+            "donated": "1000000000000000000",
+            "refunded": "0",
+            "refundable": "0"
+          }
+        },
+        {
+          "label": "donate (donor 2)",
+          "functionName": "donate",
+          "from": "0x7692CfB19a0479f9E5b52F01779E626c91543b81",
+          "value": "500000000000000000",
+          "tx": "0x066f7cbfbc0ee9e6fcf439a6d262d1513e58fd391da1b3d0e528bb75d1783e1e",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x7692cfb19a0479f9e5b52f01779e626c91543b81",
+            "donated": "500000000000000000",
+            "refunded": "0",
+            "refundable": "0"
+          }
+        },
+        {
+          "label": "post_report (1)",
+          "functionName": "post_report",
+          "from": "0xacE9120605c6764C321A4b3C007E4E4822AfE3AD",
+          "value": "0",
+          "tx": "0xc96e044ae92f4cfd7e8bda774dac16242557de8e748823bca041f9f4c1877b75",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "judge (1)",
+          "functionName": "judge",
+          "from": "0x7eEc4B7d906A89Cc4AF558752B1B9071cB3E07a8",
+          "value": "0",
+          "tx": "0x63ad2c5139ed8425c45bbb386d5a2c1aa5e07a288cdece1e2471b9b2b556953d",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "judgement": {
+            "flags": {
+              "manipulation_attempt": false,
+              "manipulation_by_reviewer": false,
+              "manipulation_by_scan": false,
+              "unreadable": false
+            },
+            "judged_at": 1796024719,
+            "judged_by": "0x7eec4b7d906a89cc4af558752b1b9071cb3e07a8",
+            "manipulation_markers": [],
+            "params": {
+              "fail_score": 40,
+              "met_score": 70,
+              "score_band": 20
+            },
+            "report_chars": 1624,
+            "report_hash": "0xdd2f11fda6ee5992d59ac24ff89c6616a27e9f92b5cc9c00388f04579da51123",
+            "round": 1,
+            "rule_codes": [
+              "M1"
+            ],
+            "rule_findings": [
+              "M1: relevance, specificity and quantity are all at least 70"
+            ],
+            "scores": {
+              "quantity": 100,
+              "relevance": 100,
+              "specificity": 100
+            },
+            "summary": "The report provides detailed completion information and specific purchase receipt numbers, dates, and costs for all 10 required clean-water wells in Desa Sukamaju.",
+            "url": "https://isnoop4.github.io/genlayer-charityproof/reports/wells-complete.html",
+            "verdict": "MILESTONE_MET"
+          }
+        },
+        {
+          "label": "withdraw",
+          "functionName": "withdraw",
+          "from": "0xacE9120605c6764C321A4b3C007E4E4822AfE3AD",
+          "value": "0",
+          "tx": "0xee2294238ae0509e654d65fb0387b98f5f29a4d0b13c9aab896e58c278ced68e",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "withdrawn": "1500000000000000000"
+        }
+      ],
+      "charity": "0xacE9120605c6764C321A4b3C007E4E4822AfE3AD",
+      "charityThrowaway": true,
+      "donors": [
+        "0x7eEc4B7d906A89Cc4AF558752B1B9071cB3E07a8",
+        "0x7692CfB19a0479f9E5b52F01779E626c91543b81"
+      ],
+      "campaignId": 1,
+      "finalPhase": "RELEASED",
+      "finishedAt": "2026-11-30T07:47:15.778Z"
+    },
+    {
+      "startedAt": "2026-11-30T07:47:23.716Z",
+      "steps": [
+        {
+          "label": "create_campaign",
+          "functionName": "create_campaign",
+          "from": "0x81aa95D829E622Ad590f4562C6B0efd91d39A899",
+          "value": "0",
+          "tx": "0x12ccae31b113f3ce8a8f2d61edd3df098a081240de9c42a43bc2e791cfd1e529",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "donate (donor 1)",
+          "functionName": "donate",
+          "from": "0x21bd9dB24173efa4af3d6639c23EDE7a529061f7",
+          "value": "1000000000000000000",
+          "tx": "0x06db6e800a9b3d9aeb8ecf5da216a862430bcc9bb8311e21d62239ed039d0b20",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x21bd9db24173efa4af3d6639c23ede7a529061f7",
+            "donated": "1000000000000000000",
+            "refunded": "0",
+            "refundable": "0"
+          }
+        },
+        {
+          "label": "donate (donor 2)",
+          "functionName": "donate",
+          "from": "0x91da8Bd3EbA7319259D6d56a9D07e7e94340B4C1",
+          "value": "500000000000000000",
+          "tx": "0x951df4769088b9836c4f662e1f0df56b1ec3d00c6dedc173d7712c81f842298e",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x91da8bd3eba7319259d6d56a9d07e7e94340b4c1",
+            "donated": "500000000000000000",
+            "refunded": "0",
+            "refundable": "0"
+          }
+        },
+        {
+          "label": "post_report (1)",
+          "functionName": "post_report",
+          "from": "0x81aa95D829E622Ad590f4562C6B0efd91d39A899",
+          "value": "0",
+          "tx": "0x734ff8fe10bcef2bff0e40e386909ee5bd30d9ccf4189f7eaba0054b6db096cb",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "judge (1)",
+          "functionName": "judge",
+          "from": "0x21bd9dB24173efa4af3d6639c23EDE7a529061f7",
+          "value": "0",
+          "tx": "0x5db2109ca9795969f8602ab39b85fd4531eb74f839bc22864ce9c9d1a321a88b",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "judgement": {
+            "flags": {
+              "manipulation_attempt": false,
+              "manipulation_by_reviewer": false,
+              "manipulation_by_scan": false,
+              "unreadable": false
+            },
+            "judged_at": 1796025201,
+            "judged_by": "0x21bd9db24173efa4af3d6639c23ede7a529061f7",
+            "manipulation_markers": [],
+            "params": {
+              "fail_score": 40,
+              "met_score": 70,
+              "score_band": 20
+            },
+            "report_chars": 1069,
+            "report_hash": "0x70c225499b8d3be6b7e4b3a191c4ea719ac6162ef10a508afb174421613459b1",
+            "round": 1,
+            "rule_codes": [
+              "N2"
+            ],
+            "rule_findings": [
+              "N2: quantity 30 is below 40"
+            ],
+            "scores": {
+              "quantity": 30,
+              "relevance": 100,
+              "specificity": 90
+            },
+            "summary": "The explicitly fictional demo report describes 3 of 10 wells completed with corresponding receipt numbers, amounts, locations and completion dates, while stating that the remaining 7 wells have not started and no real construction or spending is documented.",
+            "url": "https://isnoop4.github.io/genlayer-charityproof/reports/wells-partial.html",
+            "verdict": "NOT_MET"
+          }
+        },
+        {
+          "label": "claim_refund (donor 1)",
+          "functionName": "claim_refund",
+          "from": "0x21bd9dB24173efa4af3d6639c23EDE7a529061f7",
+          "value": "0",
+          "tx": "0x303aa9ffd6c80962257d5362b3243fcb3cfdbdb552abece407faae87d9ccd52d",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x21bd9db24173efa4af3d6639c23ede7a529061f7",
+            "donated": "1000000000000000000",
+            "refunded": "1000000000000000000",
+            "refundable": "0"
+          }
+        },
+        {
+          "label": "claim_refund (donor 2)",
+          "functionName": "claim_refund",
+          "from": "0x91da8Bd3EbA7319259D6d56a9D07e7e94340B4C1",
+          "value": "0",
+          "tx": "0x379238060cd68a8b6301c264192034d2152a32a3e461b5da616e634f59f59506",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x91da8bd3eba7319259d6d56a9d07e7e94340b4c1",
+            "donated": "500000000000000000",
+            "refunded": "500000000000000000",
+            "refundable": "0"
+          }
+        }
+      ],
+      "charity": "0x81aa95D829E622Ad590f4562C6B0efd91d39A899",
+      "charityThrowaway": true,
+      "donors": [
+        "0x21bd9dB24173efa4af3d6639c23EDE7a529061f7",
+        "0x91da8Bd3EbA7319259D6d56a9D07e7e94340B4C1"
+      ],
+      "campaignId": 2,
+      "finalPhase": "REFUNDING",
+      "finishedAt": "2026-11-30T07:55:48.976Z"
+    }
+  ]
+}
