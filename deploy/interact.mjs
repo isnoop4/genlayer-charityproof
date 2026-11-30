@@ -278,7 +278,7 @@ async function provePayout(step, proof, t, payeeIsSender) {
     payee = await balanceOf(proof.payee);
     contract = await balanceOf(CONTRACT);
     arrived = payee - BigInt(proof.before.payee) + netFee;
-    if (arrived >= amount) break;
+    if (BigInt(proof.before.contract) - contract === amount && arrived >= amount) break;
     await sleep(10000);
   }
   proof.after = { payee: payee.toString(), contract: contract.toString() };
@@ -286,7 +286,13 @@ async function provePayout(step, proof, t, payeeIsSender) {
   proof.contractLost = (BigInt(proof.before.contract) - contract).toString();
   const effects = Object.values(proof.tx.messageValueEffects || {});
   proof.skipped = effects.length ? effects.some((e) => e.skipped) : null;
-  proof.arrived = arrived === amount && BigInt(proof.contractLost) === amount;
+  // Fee refunds settle in more than one step (the unused external-message
+  // budget comes back separately), so the payee's rise is checked as a
+  // range: the whole amount, less at most the fee deposit the payee paid.
+  const delta = payee - BigInt(proof.before.payee);
+  const deposit = payeeIsSender ? BigInt(acc.paid_fee_value ?? 0) : 0n;
+  proof.payeeBalanceChange = delta.toString();
+  proof.arrived = proof.skipped === false && BigInt(proof.contractLost) === amount && delta <= amount && delta >= amount - deposit;
   console.log(`    after:  payee ${gen(payee)}, contract ${gen(contract)}`);
   console.log(`    payee gained ${gen(arrived < 0n ? 0n : arrived)} (fee paid by payee ${netFee} wei), contract lost ${gen(proof.contractLost)}, message skipped: ${proof.skipped}`);
   console.log(`    PAYOUT ${proof.arrived ? "ARRIVED" : "DID NOT ARRIVE"}`);

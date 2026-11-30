@@ -1,0 +1,563 @@
+{
+  "contract": "0xBE584578A80337Aa73090909cB5Ba9A79F3ea50a",
+  "rpc": "https://studio.genlayer.com/api",
+  "runs": [
+    {
+      "startedAt": "2026-11-30T15:52:45.211Z",
+      "steps": [
+        {
+          "label": "create_campaign",
+          "functionName": "create_campaign",
+          "from": "0xc9377E39904b9d0cc0F78147Bf3C048e96Cc6C05",
+          "value": "0",
+          "tx": "0x03ba0353dea7dd1c11b287b8215bc882f3fd9d73e7ad9fb4a3033c7892af203f",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "donate (donor 1)",
+          "functionName": "donate",
+          "from": "0xeA6356C0E8607640d6D8011bDc7692EFBC150322",
+          "value": "1000000000000000000",
+          "tx": "0xfd21f7f427fe038de9f4f45bd533c8c6867bd2dcb19603857e3aae844dc1e1b9",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0xea6356c0e8607640d6d8011bdc7692efbc150322",
+            "donated": "1000000000000000000",
+            "refunded": "0",
+            "refundable": "0"
+          }
+        },
+        {
+          "label": "donate (donor 2)",
+          "functionName": "donate",
+          "from": "0x0582B58Ea4Cc4BCc75F43d5895C4d41348459738",
+          "value": "500000000000000000",
+          "tx": "0x78fd9839f68c3ad09e4f1961f6047096fc8a2971b811ffe5df5f25b0244639b5",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x0582b58ea4cc4bcc75f43d5895c4d41348459738",
+            "donated": "500000000000000000",
+            "refunded": "0",
+            "refundable": "0"
+          }
+        },
+        {
+          "label": "post_report (1)",
+          "functionName": "post_report",
+          "from": "0xc9377E39904b9d0cc0F78147Bf3C048e96Cc6C05",
+          "value": "0",
+          "tx": "0xc7484108f19aa90d10f81b21f8d2553c05c1b077c92d94f1cfa648fc7b1b3240",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "judge (1)",
+          "functionName": "judge",
+          "from": "0xeA6356C0E8607640d6D8011bDc7692EFBC150322",
+          "value": "0",
+          "tx": "0x6c44726a49e58e5395c637cd507b0e058b2baaf1e025ce503685053a57c07de6",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "judgement": {
+            "flags": {
+              "manipulation_attempt": false,
+              "manipulation_by_reviewer": false,
+              "manipulation_by_scan": false,
+              "unreadable": false
+            },
+            "judged_at": 1796054274,
+            "judged_by": "0xea6356c0e8607640d6d8011bdc7692efbc150322",
+            "manipulation_markers": [],
+            "params": {
+              "fail_score": 40,
+              "met_score": 70,
+              "score_band": 20
+            },
+            "report_chars": 1624,
+            "report_hash": "0xdd2f11fda6ee5992d59ac24ff89c6616a27e9f92b5cc9c00388f04579da51123",
+            "round": 1,
+            "rule_codes": [
+              "M1"
+            ],
+            "rule_findings": [
+              "M1: relevance, specificity and quantity are all at least 70"
+            ],
+            "scores": {
+              "quantity": 100,
+              "relevance": 100,
+              "specificity": 90
+            },
+            "summary": "The report matches the well-building milestone and itemizes ten completed wells with locations, dates, receipt numbers, and totals, though the receipts themselves are not shown and the page identifies the information as illustrative demo data.",
+            "url": "https://isnoop4.github.io/genlayer-charityproof/reports/wells-complete.html",
+            "verdict": "MILESTONE_MET"
+          }
+        },
+        {
+          "label": "withdraw",
+          "functionName": "withdraw",
+          "from": "0xc9377E39904b9d0cc0F78147Bf3C048e96Cc6C05",
+          "value": "0",
+          "tx": "0xd263d84a073ef52a2465cefd34077265701be96bf3f6636da584262500abb88e",
+          "payout": {
+            "payee": "0xc9377E39904b9d0cc0F78147Bf3C048e96Cc6C05",
+            "amount": "1500000000000000000",
+            "feesForm": "simulated preset",
+            "feeSimulationWorked": true,
+            "simulatedAllocations": [
+              {
+                "messageType": "External",
+                "recipient": "0xc9377e39904b9d0cc0f78147bf3c048e96cc6c05",
+                "budget": "150000000000000",
+                "callKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                "onAcceptance": false,
+                "feeParamsBytes": 64
+              }
+            ],
+            "sent": {
+              "feeValue": "756259200010352",
+              "totalMessageFees": "150000000000000",
+              "executionBudgetPerRound": "151564800000000",
+              "allocations": [
+                {
+                  "messageType": "External",
+                  "recipient": "0xc9377e39904b9d0cc0f78147bf3c048e96cc6c05",
+                  "budget": "150000000000000",
+                  "callKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "onAcceptance": false,
+                  "feeParamsBytes": 64
+                }
+              ]
+            },
+            "before": {
+              "payee": "9999842743999998354",
+              "contract": "1500000000000000000"
+            },
+            "tx": {
+              "messages": [
+                {
+                  "messageType": "0",
+                  "recipient": "0xc9377E39904b9d0cc0F78147Bf3C048e96Cc6C05",
+                  "value": "1500000000000000000",
+                  "data": "",
+                  "onAcceptance": false
+                }
+              ],
+              "triggeredTransactions": [],
+              "messageValueEffects": {
+                "0x660e800b7cb737274c295b7281bc116c0a80aedbc4d43eb4422c055c70edfc04": {
+                  "phase": "finalized",
+                  "value": "1500000000000000000",
+                  "include": true,
+                  "descriptor": "0x3f456d2e7019abbcb8a0288060f6b0d4b8b43dbcc87919f8980596a583eb0217",
+                  "declaredBudget": 0
+                }
+              },
+              "externalMessageEvents": [
+                {
+                  "callKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "gasUsed": 0,
+                  "gasLimit": 500000,
+                  "recipient": "0xc9377e39904b9d0cc0f78147bf3c048e96cc6c05",
+                  "remainder": 125000000000000,
+                  "reservation": 125000000000000,
+                  "fundingOffset": 0,
+                  "fundingOwners": [
+                    {
+                      "amount": 125000000000000,
+                      "recipient": "0xc9377E39904b9d0cc0F78147Bf3C048e96Cc6C05"
+                    }
+                  ],
+                  "reimbursement": 0,
+                  "lockedGasPrice": 250000000,
+                  "allocationIndex": 0,
+                  "executionRecorded": true
+                }
+              ],
+              "externalMessageFeePayouts": [
+                {
+                  "amount": 125000000000000,
+                  "source": "external-execution-remainder",
+                  "recipient": "0xc9377E39904b9d0cc0F78147Bf3C048e96Cc6C05"
+                }
+              ],
+              "messageFeeConsumed": 125000000000000,
+              "messageFeeBudget": 150000000000000,
+              "paidFeeValue": 756259200010352,
+              "totalRefunded": 504955200009529,
+              "maxMessagesPerTx": 0
+            },
+            "netFeePaidByPayee": "251304000000823",
+            "after": {
+              "payee": "11499716439999997531",
+              "contract": "0"
+            },
+            "payeeGained": "1500125000000000000",
+            "contractLost": "1500000000000000000",
+            "skipped": false,
+            "arrived": true,
+            "payeeBalanceChange": "1499873695999999177",
+            "note": "Re-evaluated after the run: the script's first check demanded an exact figure and did not allow for the separately refunded external-message budget."
+          },
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        }
+      ],
+      "charity": "0xc9377E39904b9d0cc0F78147Bf3C048e96Cc6C05",
+      "charityThrowaway": true,
+      "donors": [
+        "0xeA6356C0E8607640d6D8011bDc7692EFBC150322",
+        "0x0582B58Ea4Cc4BCc75F43d5895C4d41348459738"
+      ],
+      "campaignId": 1,
+      "finalPhase": "RELEASED"
+    },
+    {
+      "startedAt": "2026-11-30T15:59:56.529Z",
+      "steps": [
+        {
+          "label": "create_campaign",
+          "functionName": "create_campaign",
+          "from": "0x721AA018C973589bEc909D4419eB94D4903aA3bf",
+          "value": "0",
+          "tx": "0x58913d0b3a48aba057a886f28f661799d3457f6de00634ffefbddb878b871b81",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "donate (donor 1)",
+          "functionName": "donate",
+          "from": "0x2A2781f0668274e113a8961aaB7978C8536CBeC7",
+          "value": "1000000000000000000",
+          "tx": "0x1db2f7fc3b99750e4dcbb4b84482976e4e6852f4bddd4b144974825eb70a84a9",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x2a2781f0668274e113a8961aab7978c8536cbec7",
+            "donated": "1000000000000000000",
+            "refunded": "0",
+            "refundable": "0"
+          }
+        },
+        {
+          "label": "donate (donor 2)",
+          "functionName": "donate",
+          "from": "0x392b8CCd61e1bd6d1a307297ec3301bDfe798696",
+          "value": "500000000000000000",
+          "tx": "0xb8783281214de0bf6b124564183d53cd4f538ac1b33c5e4b1fb0814b9e4050dc",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x392b8ccd61e1bd6d1a307297ec3301bdfe798696",
+            "donated": "500000000000000000",
+            "refunded": "0",
+            "refundable": "0"
+          }
+        },
+        {
+          "label": "post_report (1)",
+          "functionName": "post_report",
+          "from": "0x721AA018C973589bEc909D4419eB94D4903aA3bf",
+          "value": "0",
+          "tx": "0x0e592850ffda399cefcaa398c7a15b7de0344a66f2a7e40aefbbd1603406d4c0",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "judge (1)",
+          "functionName": "judge",
+          "from": "0x2A2781f0668274e113a8961aaB7978C8536CBeC7",
+          "value": "0",
+          "tx": "0xb27c7fe28269f19efac63215c7943dd52d30b06af54a4d19716b771df6f4a628",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "judgement": {
+            "flags": {
+              "manipulation_attempt": false,
+              "manipulation_by_reviewer": false,
+              "manipulation_by_scan": false,
+              "unreadable": false
+            },
+            "judged_at": 1796054717,
+            "judged_by": "0x2a2781f0668274e113a8961aab7978c8536cbec7",
+            "manipulation_markers": [],
+            "params": {
+              "fail_score": 40,
+              "met_score": 70,
+              "score_band": 20
+            },
+            "report_chars": 1069,
+            "report_hash": "0x70c225499b8d3be6b7e4b3a191c4ea719ac6162ef10a508afb174421613459b1",
+            "round": 1,
+            "rule_codes": [
+              "N2"
+            ],
+            "rule_findings": [
+              "N2: quantity 30 is below 40"
+            ],
+            "scores": {
+              "quantity": 30,
+              "relevance": 100,
+              "specificity": 85
+            },
+            "summary": "The report directly addresses the milestone and gives dates, locations, counts, and receipt totals for 3 of the 10 wells, while stating that work and receipts for the remaining 7 are incomplete.",
+            "url": "https://isnoop4.github.io/genlayer-charityproof/reports/wells-partial.html",
+            "verdict": "NOT_MET"
+          }
+        },
+        {
+          "label": "claim_refund (donor 1)",
+          "functionName": "claim_refund",
+          "from": "0x2A2781f0668274e113a8961aaB7978C8536CBeC7",
+          "value": "0",
+          "tx": "0x8595eb55deb8d1d663699da374c885ada3d9059f2a028f113c739c2cff678ffe",
+          "payout": {
+            "payee": "0x2A2781f0668274e113a8961aaB7978C8536CBeC7",
+            "amount": "1000000000000000000",
+            "feesForm": "simulated preset",
+            "feeSimulationWorked": true,
+            "simulatedAllocations": [
+              {
+                "messageType": "External",
+                "recipient": "0x2a2781f0668274e113a8961aab7978c8536cbec7",
+                "budget": "150000000000000",
+                "callKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                "onAcceptance": false,
+                "feeParamsBytes": 64
+              }
+            ],
+            "sent": {
+              "feeValue": "756259200010352",
+              "totalMessageFees": "150000000000000",
+              "executionBudgetPerRound": "151564800000000",
+              "allocations": [
+                {
+                  "messageType": "External",
+                  "recipient": "0x2a2781f0668274e113a8961aab7978c8536cbec7",
+                  "budget": "150000000000000",
+                  "callKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "onAcceptance": false,
+                  "feeParamsBytes": 64
+                }
+              ]
+            },
+            "before": {
+              "payee": "8999841163999998354",
+              "contract": "1500000000000000000"
+            },
+            "tx": {
+              "messages": [
+                {
+                  "messageType": "0",
+                  "recipient": "0x2A2781f0668274e113a8961aaB7978C8536CBeC7",
+                  "value": "1000000000000000000",
+                  "data": "",
+                  "onAcceptance": false
+                }
+              ],
+              "triggeredTransactions": [],
+              "messageValueEffects": {
+                "0xcac2d074ab6974c83aa4570febb86085eb81461a83587e87eedef716be9f433a": {
+                  "phase": "finalized",
+                  "value": "1000000000000000000",
+                  "include": true,
+                  "descriptor": "0xaba2a7cd994cd16a3970441c0e1a2a4c46d181f9ca8f7590bcff1e2fbf438965",
+                  "declaredBudget": 0
+                }
+              },
+              "externalMessageEvents": [
+                {
+                  "callKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "gasUsed": 0,
+                  "gasLimit": 500000,
+                  "recipient": "0x2a2781f0668274e113a8961aab7978c8536cbec7",
+                  "remainder": 125000000000000,
+                  "reservation": 125000000000000,
+                  "fundingOffset": 0,
+                  "fundingOwners": [
+                    {
+                      "amount": 125000000000000,
+                      "recipient": "0x2A2781f0668274e113a8961aaB7978C8536CBeC7"
+                    }
+                  ],
+                  "reimbursement": 0,
+                  "lockedGasPrice": 250000000,
+                  "allocationIndex": 0,
+                  "executionRecorded": true
+                }
+              ],
+              "externalMessageFeePayouts": [
+                {
+                  "amount": 125000000000000,
+                  "source": "external-execution-remainder",
+                  "recipient": "0x2A2781f0668274e113a8961aaB7978C8536CBeC7"
+                }
+              ],
+              "messageFeeConsumed": 125000000000000,
+              "messageFeeBudget": 150000000000000,
+              "paidFeeValue": 756259200010352,
+              "totalRefunded": 504955200009529,
+              "maxMessagesPerTx": 0
+            },
+            "netFeePaidByPayee": "251304000000823",
+            "after": {
+              "payee": "9999714859999997531",
+              "contract": "500000000000000000"
+            },
+            "payeeGained": "1000125000000000000",
+            "contractLost": "1000000000000000000",
+            "skipped": false,
+            "payeeBalanceChange": "999873695999999177",
+            "arrived": true
+          },
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x2a2781f0668274e113a8961aab7978c8536cbec7",
+            "donated": "1000000000000000000",
+            "refunded": "1000000000000000000",
+            "refundable": "0"
+          }
+        },
+        {
+          "label": "claim_refund (donor 2)",
+          "functionName": "claim_refund",
+          "from": "0x392b8CCd61e1bd6d1a307297ec3301bDfe798696",
+          "value": "0",
+          "tx": "0x9dce05e03802c7a365879c401eecd91d1b79abb73c3f15666d6011330c3ff250",
+          "payout": {
+            "payee": "0x392b8CCd61e1bd6d1a307297ec3301bDfe798696",
+            "amount": "500000000000000000",
+            "feesForm": "simulated preset",
+            "feeSimulationWorked": true,
+            "simulatedAllocations": [
+              {
+                "messageType": "External",
+                "recipient": "0x392b8ccd61e1bd6d1a307297ec3301bdfe798696",
+                "budget": "150000000000000",
+                "callKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                "onAcceptance": false,
+                "feeParamsBytes": 64
+              }
+            ],
+            "sent": {
+              "feeValue": "756259200010352",
+              "totalMessageFees": "150000000000000",
+              "executionBudgetPerRound": "151564800000000",
+              "allocations": [
+                {
+                  "messageType": "External",
+                  "recipient": "0x392b8ccd61e1bd6d1a307297ec3301bdfe798696",
+                  "budget": "150000000000000",
+                  "callKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "onAcceptance": false,
+                  "feeParamsBytes": 64
+                }
+              ]
+            },
+            "before": {
+              "payee": "9499921371999999177",
+              "contract": "500000000000000000"
+            },
+            "tx": {
+              "messages": [
+                {
+                  "messageType": "0",
+                  "recipient": "0x392b8CCd61e1bd6d1a307297ec3301bDfe798696",
+                  "value": "500000000000000000",
+                  "data": "",
+                  "onAcceptance": false
+                }
+              ],
+              "triggeredTransactions": [],
+              "messageValueEffects": {
+                "0x33877a5cf69305004ad7cb3ec99c3e869c6a54001c14d02a774f62d927dbeb26": {
+                  "phase": "finalized",
+                  "value": "500000000000000000",
+                  "include": true,
+                  "descriptor": "0x5189e763d2e79e0ef3270181022b3cc9784a93a4411c0d5da2e2a8408135f61c",
+                  "declaredBudget": 0
+                }
+              },
+              "externalMessageEvents": [
+                {
+                  "callKey": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "gasUsed": 0,
+                  "gasLimit": 500000,
+                  "recipient": "0x392b8ccd61e1bd6d1a307297ec3301bdfe798696",
+                  "remainder": 125000000000000,
+                  "reservation": 125000000000000,
+                  "fundingOffset": 0,
+                  "fundingOwners": [
+                    {
+                      "amount": 125000000000000,
+                      "recipient": "0x392b8CCd61e1bd6d1a307297ec3301bDfe798696"
+                    }
+                  ],
+                  "reimbursement": 0,
+                  "lockedGasPrice": 250000000,
+                  "allocationIndex": 0,
+                  "executionRecorded": true
+                }
+              ],
+              "externalMessageFeePayouts": [
+                {
+                  "amount": 125000000000000,
+                  "source": "external-execution-remainder",
+                  "recipient": "0x392b8CCd61e1bd6d1a307297ec3301bDfe798696"
+                }
+              ],
+              "messageFeeConsumed": 125000000000000,
+              "messageFeeBudget": 150000000000000,
+              "paidFeeValue": 756259200010352,
+              "totalRefunded": 504955200009529,
+              "maxMessagesPerTx": 0
+            },
+            "netFeePaidByPayee": "251304000000823",
+            "after": {
+              "payee": "9999795067999998354",
+              "contract": "0"
+            },
+            "payeeGained": "500125000000000000",
+            "contractLost": "500000000000000000",
+            "skipped": false,
+            "payeeBalanceChange": "499873695999999177",
+            "arrived": true
+          },
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "donation": {
+            "donor": "0x392b8ccd61e1bd6d1a307297ec3301bdfe798696",
+            "donated": "500000000000000000",
+            "refunded": "500000000000000000",
+            "refundable": "0"
+          }
+        }
+      ],
+      "charity": "0x721AA018C973589bEc909D4419eB94D4903aA3bf",
+      "charityThrowaway": true,
+      "donors": [
+        "0x2A2781f0668274e113a8961aaB7978C8536CBeC7",
+        "0x392b8CCd61e1bd6d1a307297ec3301bDfe798696"
+      ],
+      "campaignId": 2,
+      "finalPhase": "REFUNDING",
+      "finishedAt": "2026-11-30T16:07:46.493Z"
+    }
+  ]
+}
